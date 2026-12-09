@@ -1,0 +1,24 @@
+{
+  "active_model": "groq-cloud",
+  "prompt_mode": "translate_en",
+  "GROQ_API_KEY": "",
+  "GEMINI_API_KEY": "",
+  "groq_llm_model": "qwen/qwen3.8-27b",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "postprocess_provider": "auto",
+  "custom_llm_base_url": "http://localhost:11434/v1",
+  "custom_llm_api_key": "",
+  "custom_llm_model": "qwen2.5:7b",
+  "vad_enabled": true,
+  "vad_threshold": 0.38,
+  "hold_hotkey": "ctrl+win",
+  "toggle_hotkey": "f8",
+  "tts_hotkey": "f9",
+  "tts_voice": "en-US-AvaNeural",
+  "dictionary": {
+    "siddhi voice": "Siddhi Voice"
+  },
+  "custom_vocabulary": "Siddhi Voice Flow",
+  "cpu_threads": 4,
+  "compute_type": "int8"
+}
