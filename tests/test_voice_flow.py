@@ -109,6 +109,36 @@ class TestHotkeys(unittest.TestCase):
         self.assertEqual(events, ["hold_start", "hold_stop", "toggle", "tts"])
         self.assertFalse(is_combo_pressed(parse_hotkey("ctrl+win"), lambda vk: vk in pressed))
 
+    def test_right_alt_single_key_hotkey(self):
+        self.assertEqual(parse_hotkey("ralt"), ((0xA5,),))
+        self.assertEqual(parse_hotkey("right_alt"), ((0xA5,),))
+        self.assertEqual(normalize_hotkey(" Right Alt "), "right alt")
+
+        events = []
+        pressed = set()
+        poller = HotkeyPoller(
+            on_hold_start=lambda: events.append("hold_start"),
+            on_hold_stop=lambda: events.append("hold_stop"),
+            on_toggle=lambda: events.append("toggle"),
+            on_tts=lambda: events.append("tts"),
+            key_down_fn=lambda vk: vk in pressed,
+        )
+        poller.update_hotkeys("ralt", "f8", "f9")
+
+        # Left Alt must NOT trigger ralt
+        pressed.add(0xA4)
+        poller.step()
+        self.assertEqual(events, [])
+        pressed.clear()
+
+        # Right Alt (0xA5) triggers hold_start and release triggers hold_stop
+        pressed.add(0xA5)
+        poller.step()
+        poller.step()
+        pressed.clear()
+        poller.step()
+        self.assertEqual(events, ["hold_start", "hold_stop"])
+
 
 class TestContextDetector(unittest.TestCase):
     def test_classify_known_apps_and_browser_hints(self):

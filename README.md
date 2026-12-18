@@ -30,7 +30,7 @@ A Windows-native, Wispr Flow-inspired desktop **voice dictation, multilingual tr
 
 ### 1. Clone & Install
 ```powershell
-git clone https://github.com/<your-username>/SiddhiVoiceFlow.git
+git clone https://github.com/mrmunasahu/SiddhiVoiceFlow.git
 cd SiddhiVoiceFlow
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1

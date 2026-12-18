@@ -126,7 +126,7 @@ class VoiceFlowApp:
     def _apply_runtime_settings(self) -> None:
         try:
             self.hotkey_poller.update_hotkeys(
-                self.config.get("hold_hotkey", "ctrl+win"),
+                self.config.get("hold_hotkey", "ralt"),
                 self.config.get("toggle_hotkey", "f8"),
                 self.config.get("tts_hotkey", "f9"),
             )
@@ -136,7 +136,7 @@ class VoiceFlowApp:
             self.root.after(0, lambda: self._set_status("ready", self._ready_label()))
 
     def _ready_label(self) -> str:
-        hk = str(self.config.get("hold_hotkey", "ctrl+win")).upper()
+        hk = str(self.config.get("hold_hotkey", "ralt")).upper()
         return f"Ready · {hk}"
 
     def _model_badge_text(self) -> str:

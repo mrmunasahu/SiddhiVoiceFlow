@@ -90,7 +90,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "custom_llm_model": "qwen2.5:7b",
     "vad_enabled": True,
     "vad_threshold": 0.38,
-    "hold_hotkey": "ctrl+win",
+    "hold_hotkey": "ralt",
     "toggle_hotkey": "f8",
     "tts_hotkey": "f9",
     "tts_voice": "en-US-AvaNeural",

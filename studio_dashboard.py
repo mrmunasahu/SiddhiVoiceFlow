@@ -410,7 +410,7 @@ class StudioDashboard:
         in_h.pack(fill="x", padx=20, pady=16)
 
         ctk.CTkLabel(in_h, text="⌨️  Configurable Global Hotkeys", font=ctk.CTkFont(family="Segoe UI", size=14, weight="bold"), text_color=TEXT_WHITE, anchor="w").pack(anchor="w")
-        ctk.CTkLabel(in_h, text="Combine modifiers (ctrl, alt, shift, win) and keys (space, a-z, f1-f12, insert, pause), e.g. ctrl+win or ctrl+alt+space.", font=ctk.CTkFont(family="Segoe UI", size=11), text_color=TEXT_MUTED, anchor="w", wraplength=740).pack(anchor="w", pady=(2, 12))
+        ctk.CTkLabel(in_h, text="Combine modifiers (ralt, lalt, ctrl, alt, shift, win) and keys (space, a-z, f1-f12, insert, pause), e.g. ralt, ctrl+win, or ctrl+alt+space.", font=ctk.CTkFont(family="Segoe UI", size=11), text_color=TEXT_MUTED, anchor="w", wraplength=740).pack(anchor="w", pady=(2, 12))
 
         grid_h = ctk.CTkFrame(in_h, fg_color="transparent")
         grid_h.pack(fill="x")
@@ -418,7 +418,7 @@ class StudioDashboard:
 
         self._hotkey_entries = {}
         hk_specs = [
-            ("Hold-to-Talk", "hold_hotkey", "ctrl+win"),
+            ("Hold-to-Talk", "hold_hotkey", "ralt"),
             ("Toggle Dictation", "toggle_hotkey", "f8"),
             ("Read Selected (TTS)", "tts_hotkey", "f9"),
         ]

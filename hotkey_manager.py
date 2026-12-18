@@ -12,8 +12,20 @@ logger = logging.getLogger("SiddhiVoiceFlow.Hotkeys")
 _VK_MAP: Dict[str, Tuple[int, ...]] = {
     "ctrl": (0x11, 0xA2, 0xA3),      # VK_CONTROL, LCONTROL, RCONTROL
     "control": (0x11, 0xA2, 0xA3),
+    "lctrl": (0xA2,),
+    "rctrl": (0xA3,),
     "alt": (0x12, 0xA4, 0xA5),       # VK_MENU, LMENU, RMENU
+    "lalt": (0xA4,),
+    "left_alt": (0xA4,),
+    "left alt": (0xA4,),
+    "lmenu": (0xA4,),
+    "ralt": (0xA5,),
+    "right_alt": (0xA5,),
+    "right alt": (0xA5,),
+    "rmenu": (0xA5,),
     "shift": (0x10, 0xA0, 0xA1),     # VK_SHIFT, LSHIFT, RSHIFT
+    "lshift": (0xA0,),
+    "rshift": (0xA1,),
     "win": (0x5B, 0x5C),             # VK_LWIN, VK_RWIN
     "space": (0x20,),
     "tab": (0x09,),
@@ -30,6 +42,8 @@ for _ch in "abcdefghijklmnopqrstuvwxyz0123456789":
     _VK_MAP[_ch] = (ord(_ch.upper()),)
 
 SUPPORTED_HOTKEY_EXAMPLES = [
+    "ralt",
+    "right_alt",
     "ctrl+win",
     "ctrl+alt+space",
     "ctrl+shift+space",
@@ -81,6 +95,20 @@ def is_combo_pressed(
     return all(any(checker(vk) for vk in group) for group in vk_groups)
 
 
+def _mask_modifier_menu_activation(vk_groups: Tuple[Tuple[int, ...], ...]) -> None:
+    """Send an unassigned mask key while Alt/Win is held so releasing it won't open app menus."""
+    if os.name != "nt":
+        return
+    menu_vks = {0x12, 0xA4, 0xA5, 0x5B, 0x5C}
+    if any(vk in menu_vks for group in vk_groups for vk in group):
+        try:
+            import win32api
+            win32api.keybd_event(0xE8, 0, 0, 0)
+            win32api.keybd_event(0xE8, 0, 2, 0)
+        except Exception:
+            pass
+
+
 class HotkeyPoller:
     """Background global hotkey monitor supporting dynamic hotkey updates."""
 
@@ -99,7 +127,7 @@ class HotkeyPoller:
         self._key_down_fn = key_down_fn
 
         self._lock = threading.Lock()
-        self._hold_groups: Tuple[Tuple[int, ...], ...] = parse_hotkey("ctrl+win")
+        self._hold_groups: Tuple[Tuple[int, ...], ...] = parse_hotkey("ralt")
         self._toggle_groups: Tuple[Tuple[int, ...], ...] = parse_hotkey("f8")
         self._tts_groups: Tuple[Tuple[int, ...], ...] = parse_hotkey("f9")
 
@@ -141,6 +169,8 @@ class HotkeyPoller:
         held = is_combo_pressed(hold_g, self._key_down_fn)
         if held and not self._hold_active:
             self._hold_active = True
+            if self._key_down_fn is None:
+                _mask_modifier_menu_activation(hold_g)
             self._on_hold_start()
         elif not held and self._hold_active:
             self._hold_active = False
