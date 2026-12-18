@@ -43,8 +43,56 @@ pythonw .\siddhi_voice_flow.pyw
 ```
 *(Or double-click `Run_Voice_Flow.vbs` on Windows.)*
 
-### 3. Configure Keys / Models
-- Right-click the **Siddhi Voice Flow** system tray icon → **AI, VAD & Keys** (or copy `config.example.json` to `%APPDATA%\SiddhiVoiceFlow\config.json` or set `GROQ_API_KEY` / `GEMINI_API_KEY` environment variables).
+### 3. Configure API Keys or Offline Models
+- **Cloud STT / LLM (Recommended):** Right-click the **Siddhi Voice Flow** system tray icon → **Open Studio** → **AI, VAD & Keys**, and enter your **Groq** (`GROQ_API_KEY`) or **Gemini** (`GEMINI_API_KEY`) key (or copy `config.example.json` to `%APPDATA%\SiddhiVoiceFlow\config.json`).
+- **100% Offline Mode:** In **Studio → AI, VAD & Keys**, download a local **Faster-Whisper** model (`tiny`, `base`, `small`, etc.) and optionally point post-processing to **Ollama** or **LM Studio**.
+
+---
+
+## How to Use Siddhi Voice Flow
+
+1. **Launch:** Run `pythonw .\siddhi_voice_flow.pyw`, double-click `Run_Voice_Flow.vbs`, or launch the compiled `dist\SiddhiVoiceFlow.exe`. A **Siddhi Voice Flow** icon appears in the Windows system tray.
+2. **Hold-to-Talk Dictation (Default: `Ctrl + Win`):** Hold the hotkey, speak naturally (Hindi, Odia, Hinglish, or English), and release — the polished/translated text is automatically pasted into your active app.
+3. **Toggle Dictation (Default: `F8`):** Press once to start recording, press `F8` again to stop and paste.
+4. **Read Selected Text Aloud (Default: `F9`):** Highlight text anywhere in Windows and press `F9` to hear Microsoft Neural TTS (`edge-tts`) with offline `pyttsx3` fallback.
+5. **Customize in Studio Dashboard:** Right-click the tray icon → **Open Studio** to:
+   - Switch **Prompt Modes** (`Auto`, `Translate → Fluent English`, `Polish English`, `Formal Email & Letter`, `Technical & Coding`, `Raw Verbatim`)
+   - Remap global hotkeys (including single-key **`Right Alt`**)
+   - Manage **Custom Vocabulary & Auto-Corrections** and view **WPM / Time-Saved Analytics**
+6. **Optional Windows Startup:** Press `Win + R` → type `shell:startup` → place a shortcut to `Run_Voice_Flow_Delayed.vbs` (or `dist\SiddhiVoiceFlow.exe`) inside the Startup folder.
+
+---
+
+## Step-by-Step Guide: Compiling Standalone `.exe`
+
+Follow these steps on Windows 10/11 to build a portable single-file executable (`dist\SiddhiVoiceFlow.exe`) that runs without Python installed:
+
+### Step 1: Prepare Virtual Environment & Dependencies
+```powershell
+git clone https://github.com/mrmunasahu/SiddhiVoiceFlow.git
+cd SiddhiVoiceFlow
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r requirements.txt
+pip install -r requirements-dev.txt
+```
+
+### Step 2: Run Unit Tests (Pre-Build Check)
+```powershell
+python -m unittest discover -s tests -v
+```
+Confirm all tests pass (`OK`) before packaging.
+
+### Step 3: Build with PyInstaller Spec
+`SiddhiVoiceFlow.spec` automatically bundles `siddhi_voice_flow.pyw`, `assets/`, `Siddhi_Voice_Flow.ico`, `faster_whisper` data files, `customtkinter`, `onnxruntime`, and `pystray._win32`:
+```powershell
+pyinstaller SiddhiVoiceFlow.spec --noconfirm
+```
+
+### Step 4: Verify & Run the Compiled `.exe`
+- Output path: `dist\SiddhiVoiceFlow.exe` (`~113 MB`, excluded from Git via `.gitignore`).
+- Double-click `dist\SiddhiVoiceFlow.exe` (or run `.\dist\SiddhiVoiceFlow.exe` from PowerShell) — your settings and history remain safely stored in `%APPDATA%\SiddhiVoiceFlow\`.
 
 ---
 
@@ -66,22 +114,6 @@ SiddhiVoiceFlow/
 ├── Run_Voice_Flow.vbs         # Silent Windows launcher
 └── tests/test_voice_flow.py   # Automated unit test suite
 ```
-
----
-
-## Testing & Building Standalone `.exe`
-
-Run tests:
-```powershell
-python -m unittest discover -s tests -v
-```
-
-Build standalone Windows executable:
-```powershell
-pip install -r requirements-dev.txt
-pyinstaller SiddhiVoiceFlow.spec --noconfirm
-```
-Output is generated at `dist\SiddhiVoiceFlow.exe` (excluded from Git via `.gitignore`).
 
 ---
 
