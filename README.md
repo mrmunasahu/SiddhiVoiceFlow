@@ -8,6 +8,14 @@ A Windows-native, Wispr Flow-inspired desktop **voice dictation, multilingual tr
 
 ---
 
+## Studio Dashboard Previews
+
+| Dictation Modes & Custom Hotkeys | AI Engines, Custom LLM & VAD |
+| :---: | :---: |
+| ![Modes and Hotkeys](assets/preview_modes.png) | ![AI Engines and VAD](assets/preview_ai_keys.png) |
+
+---
+
 ## Key Features
 
 - **Multilingual Speech → Fluent English (`translate_en`) & Prompt Modes:**
