@@ -1,4 +1,7 @@
-# Siddhi Voice Flow
+<div align="center">
+  <img src="assets/app_icon.png" width="84" alt="Siddhi Voice Flow Logo" />
+  <h1>Siddhi Voice Flow</h1>
+</div>
 
 A Windows-native, Wispr Flow-inspired desktop **voice dictation, multilingual translation, and neural text-to-speech** utility built with Python, CustomTkinter, Silero ONNX VAD, Faster-Whisper, Groq Cloud, Gemini Cloud, and OpenAI-compatible LLM post-processing.
 
